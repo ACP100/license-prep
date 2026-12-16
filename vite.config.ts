@@ -2,9 +2,9 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 
-// Served from https://<user>.github.io/license-prep/ — base must match the repo name.
+// Served from the custom domain root (public/CNAME).
 export default defineConfig({
-  base: "/license-prep/",
+  base: "/",
   plugins: [tailwindcss(), react()],
   build: {
     outDir: "dist",
