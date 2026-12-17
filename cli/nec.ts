@@ -5,10 +5,12 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import QUESTIONS from "../src/data/questions.ts";
+import CURATED from "../src/data/questions.ts";
+import BANK from "../src/data/bankQuestions.json" with { type: "json" };
 import TOPICS from "../src/data/topics.ts";
 
-type Q = (typeof QUESTIONS)[number];
+type Q = (typeof CURATED)[number];
+const QUESTIONS = [...CURATED, ...(BANK as Q[])]; // curated set + ACP100/nec-question-bank (deduplicated)
 interface Answer { id: string; t: number; ok: boolean; at: number }
 interface Session { at: number; kind: "practice" | "mock"; right: number; total: number; secs: number; byTopic?: number[] }
 interface Progress { answers: Answer[]; sessions: Session[] }
@@ -186,7 +188,7 @@ async function practice(args: string[]) {
       out("  " + delBg(` - (${L[picked]}) ${q.options[picked]} `.slice(0, W - 2)));
       out("  " + addBg(` + (${L[q.answer]}) ${q.options[q.answer]} `.slice(0, W - 2)));
     }
-    out(wrap(dim(q.explanation.replace(/\*\*/g, ""))));
+    if (q.explanation) out(wrap(dim(q.explanation.replace(/\*\*/g, ""))));
     save(p); // save after every answer so quitting loses nothing
   }
   if (!done) return out(dim("\nnothing committed"));

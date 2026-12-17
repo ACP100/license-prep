@@ -37,7 +37,9 @@ npm run dev
 
 ## Terminal app
 
-The same question bank as a git-style CLI. Needs Node 23.6 or newer, no install step.
+A git-style CLI with all 5,544 questions: the curated set plus [ACP100/nec-question-bank](https://github.com/ACP100/nec-question-bank), deduplicated. Needs Node 23.6 or newer, no install step.
+
+To refresh the bank: `node scripts/import-bank.ts path/to/nec-computer-engineering-questions.json`.
 
 ```bash
 node cli/nec.ts status        # predicted score, branches, streak, heatmap

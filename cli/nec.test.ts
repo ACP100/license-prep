@@ -15,7 +15,7 @@ test("practice saves answers and status shows them", () => {
   assert.equal(p.answers.length, 3);
   assert.ok(p.answers.every((a: { t: number }) => a.t === 4));
   assert.equal(p.sessions[0].total, 3);
-  assert.match(run(home, ["status"]), /ch04\/computer-org\s+\S+ 3\/52/);
+  assert.match(run(home, ["status"]), /ch04\/computer-org\s+\S+ 3\/\d+/);
 });
 
 test("quitting a mock early still records a scored run", () => {
