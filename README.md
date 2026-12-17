@@ -35,6 +35,20 @@ npm install
 npm run dev
 ```
 
+## Terminal app
+
+The same question bank as a git-style CLI. Needs Node 23.6 or newer, no install step.
+
+```bash
+node cli/nec.ts status        # predicted score, branches, streak, heatmap
+node cli/nec.ts practice 4    # 20 questions from chapter 4; wrong ones become failing tests
+node cli/nec.ts branch 4      # chapter 4 by subtopic
+node cli/nec.ts mock          # 100 questions, 2 hours, pass at 50
+node cli/nec.ts log           # past sessions and mock runs
+```
+
+Run `npm link` once to get a global `nec` command. Progress is saved in `~/.nec-licence/progress.json` (set `NEC_HOME` to change it).
+
 ## Deploying
 
 Pushing to `main` builds and deploys via the `.github/workflows/deploy.yml` GitHub Actions workflow.
