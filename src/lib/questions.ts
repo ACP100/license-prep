@@ -63,8 +63,9 @@ export function filterQuestions(
 
 export function sortQuestionsBySub(questions: Question[]): Question[] {
   return [...questions].sort((a, b) => {
-    const subA = a.sub.split(".").map(Number);
-    const subB = b.sub.split(".").map(Number);
+    // non-numeric subs ("other", from the question bank) sort after the numbered subtopics
+    const subA = a.sub.split(".").map((n) => Number(n) || 999);
+    const subB = b.sub.split(".").map((n) => Number(n) || 999);
     if (subA[0] !== subB[0]) return (subA[0] ?? 0) - (subB[0] ?? 0);
     return (subA[1] ?? 0) - (subB[1] ?? 0);
   });
