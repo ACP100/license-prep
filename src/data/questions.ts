@@ -1,4 +1,5 @@
 import type { TopicId } from "./topics";
+import bank from "./bankQuestions.json" with { type: "json" };
 
 export interface QuestionOccurrence {
   source: string;
@@ -13092,4 +13093,7 @@ const questionData: Question[] = [
  }
 ];
 
-export default questionData;
+/** Hand-written questions with subtopics; the rest come from ACP100/nec-question-bank via scripts/import-bank.ts. */
+export const curated = questionData;
+
+export default [...questionData, ...(bank as Question[])];
